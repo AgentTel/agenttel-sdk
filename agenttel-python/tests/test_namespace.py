@@ -123,8 +123,10 @@ class TestNamespaceMappingSpanExporter:
     def test_dropped_counts_are_kept(self):
         from opentelemetry.sdk.trace import SpanLimits
 
+        captured = InMemorySpanExporter()
         exporter = InMemorySpanExporter()
         provider = TracerProvider(span_limits=SpanLimits(max_span_attributes=2, max_events=1))
+        provider.add_span_processor(SimpleSpanProcessor(captured))
         provider.add_span_processor(
             SimpleSpanProcessor(
                 NamespaceMappingSpanExporter(exporter, AttributeNamespaceMapper("both"))
@@ -134,14 +136,34 @@ class TestNamespaceMappingSpanExporter:
             s.set_attribute(attr.DECISION_RETRYABLE, True)
             s.set_attribute(attr.DECISION_IDEMPOTENT, True)
             s.set_attribute("extra", 1)
-            s.add_event("e1")
             s.add_event("agenttel.anomaly.detected", {"agenttel.anomaly.score": 1.0})
+            s.add_event("agenttel.anomaly.detected", {"agenttel.anomaly.score": 2.0})
+        original = captured.get_finished_spans()[0]
         span = exporter.get_finished_spans()[0]
-        assert span.dropped_attributes == 1
-        assert span.dropped_events == 1
-        assert span.events[0].attributes["reliability.anomaly.score"] == 1.0
-        # 'both' may exceed the original attribute limit: nothing new is dropped
-        assert len(span.attributes) == 3
+
+        # Which attribute and event go at the limit is opentelemetry-sdk's choice, and
+        # it changed: from 1.46 a full span drops the new attribute, before it evicted
+        # the oldest. So compare with what the SDK kept instead of naming the survivors.
+        assert span.dropped_attributes == original.dropped_attributes == 1
+        assert span.dropped_events == original.dropped_events == 1
+
+        # 'both' adds the standard name of each kept attribute and may exceed the
+        # original limit: nothing new is dropped
+        expected = dict(original.attributes)
+        expected.update(
+            (STANDARD_ATTRIBUTE_KEYS[k], v)
+            for k, v in original.attributes.items()
+            if k in STANDARD_ATTRIBUTE_KEYS
+        )
+        assert dict(span.attributes) == expected
+        assert len(span.attributes) > 2
+
+        (kept,) = original.events
+        (event,) = span.events
+        assert (
+            event.attributes["reliability.anomaly.score"]
+            == kept.attributes["agenttel.anomaly.score"]
+        )
 
     def test_readable_span_has_private_fields_the_mapper_replaces(self):
         """map_span copies the span and replaces _attributes/_events/_resource. If an
