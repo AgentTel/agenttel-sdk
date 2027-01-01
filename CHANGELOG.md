@@ -20,6 +20,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added `agenttel.agentic.capability.tools` (already emitted by the JVM) to the schema and to the Go, Node.js and Python constants.
 - `scripts/validate-attributes.sh` now checks the JVM SDK, including attribute types, and validates the upstream metadata.
 
+### Node.js SDK dependencies
+
+- `@agenttel/node` now requires `js-yaml` 4.3.3 or later (was `^4.1.0`), its one runtime dependency. Earlier 4.x releases have high-severity denial-of-service advisories for crafted YAML; with the new floor, upgrading `@agenttel/node` also upgrades an older `js-yaml` in your lockfile.
+
 ### Weaver registry and schema freeze
 
 - `model/` holds the `upstream.status: candidate` entries as an OpenTelemetry Weaver registry in the semantic-conventions repository's format, generated from `attributes.json` by `scripts/generate-semconv-registry.py`.
