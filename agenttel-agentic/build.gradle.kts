@@ -7,11 +7,11 @@ description = "AgentTel Agentic - Observability for AI agent lifecycle, orchestr
 dependencies {
     api(project(":agenttel-api"))
 
-    api(platform("io.opentelemetry:opentelemetry-bom:${rootProject.extra["otelVersion"]}"))
+    api(platform(libs.otel.bom))
     api("io.opentelemetry:opentelemetry-api")
     implementation("io.opentelemetry:opentelemetry-sdk")
     implementation("io.opentelemetry:opentelemetry-sdk-trace")
-    implementation("org.slf4j:slf4j-api:${rootProject.extra["slf4jVersion"]}")
+    implementation(libs.slf4j.api)
 
     testImplementation(project(":agenttel-genai"))
     testImplementation("io.opentelemetry:opentelemetry-sdk-testing")
