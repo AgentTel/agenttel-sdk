@@ -4,7 +4,7 @@ Example payment service using Fastify with the AgentTel Node SDK for AI-native t
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 20+
 - An OTLP-compatible collector (e.g., AgentTel Platform, Jaeger, or OpenTelemetry Collector)
 
 ## Running
