@@ -140,6 +140,36 @@ jobs:
         working-directory: agenttel-python
         run: pytest -v
 
+  web-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install browser SDK
+        working-directory: agenttel-web
+        run: npm ci
+
+      - name: Typecheck
+        working-directory: agenttel-web
+        run: npm run typecheck
+
+      - name: Run tests
+        working-directory: agenttel-web
+        run: npm test
+
+      - name: Build
+        working-directory: agenttel-web
+        run: npm run build
+
+      - name: Build type declarations
+        working-directory: agenttel-web
+        run: npm run build:types
+
   attribute-parity:
     runs-on: ubuntu-latest
     needs: [go-test, node-test, python-test]
