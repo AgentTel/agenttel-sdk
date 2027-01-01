@@ -7,13 +7,13 @@ plugins {
 }
 
 // Centralized version properties
-extra["otelVersion"] = "1.59.0"
+extra["otelVersion"] = "1.68.0"
 extra["otelSemconvVersion"] = "1.40.0"
-extra["otelInstrumentationVersion"] = "2.25.0"
-extra["springBootVersion"] = "3.4.3"
-extra["jacksonVersion"] = "2.17.2"
+extra["otelInstrumentationVersion"] = "2.34.0"
+extra["springBootVersion"] = "3.5.16"
+extra["jacksonVersion"] = "2.21.10"
 extra["junitVersion"] = "5.11.4"
-extra["assertjVersion"] = "3.27.3"
+extra["assertjVersion"] = "3.27.7"
 extra["mockitoVersion"] = "5.14.2"
 extra["slf4jVersion"] = "2.0.16"
 

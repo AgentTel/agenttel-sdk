@@ -322,8 +322,8 @@ Affected Deps: stripe-api
 | Component | Supported Versions |
 |-----------|--------------------|
 | Java | 17, 21 |
-| OpenTelemetry SDK | 1.59.0+ |
-| Spring Boot | 3.4.x |
+| OpenTelemetry SDK | 1.68.0+ |
+| Spring Boot | 3.5.x |
 | Spring AI | 1.0.0+ (optional) |
 | LangChain4j | 1.0.0+ (optional) |
 | Anthropic Java SDK | 2.0.0+ (optional) |

@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Java SDK dependencies
+
+- New minimum versions: OpenTelemetry 1.68.0 (was 1.59.0), OpenTelemetry instrumentation 2.34.0 (was 2.25.0), Jackson 2.21.10 (was 2.17.2) and, in `agenttel-testing`, AssertJ 3.27.7 (was 3.27.3). `agenttel-javaagent` now bundles the OpenTelemetry Java agent 2.34.0.
+- `agenttel-spring-boot-starter` now needs Spring Boot 3.5 or later (it is built on Spring Boot 3.5.16). Your application's own Spring Boot version still governs at runtime; under Spring Boot's dependency management, import `opentelemetry-instrumentation-bom` and `jackson-bom` ahead of Spring Boot's so the versions above win.
+
 ### Standard attribute names (all SDKs)
 
 - New setting `agenttel.attributes.namespace` (`legacy` | `standard` | `both`, default `legacy`). `standard` emits each AgentTel attribute and event that has a standard name under that name: the existing OpenTelemetry attribute where there is one (`vcs.repository.url.full`, `deployment.id`, `service.version`, `vcs.ref.head.revision`, `exception.type`, `session.id`), otherwise the provisional `reliability.*` name. `both` emits both names so dashboards can migrate. An attribute already present under the standard name is never overwritten. Javaagent: `-Dagenttel.attributes.namespace` / `AGENTTEL_ATTRIBUTES_NAMESPACE`.
