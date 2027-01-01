@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `@agenttel/node` now requires `js-yaml` 4.3.3 or later (was `^4.1.0`), its one runtime dependency. Earlier 4.x releases have high-severity denial-of-service advisories for crafted YAML; with the new floor, upgrading `@agenttel/node` also upgrades an older `js-yaml` in your lockfile.
 - `@agenttel/node` now accepts OpenTelemetry JS 2.x: the `@opentelemetry/sdk-trace-node` peer range is `^1.25.0 || ^2.0.0` (was `^1.25.0`), so apps on the 2.x SDK no longer get a peer dependency conflict. 1.x keeps working.
+- **Fixed:** with OpenTelemetry JS 2.x (`@opentelemetry/instrumentation-express` 0.71), `expressMiddleware` put its topology, baseline and decision attributes on Express's middleware span instead of the HTTP server span. It now takes the server span that `@opentelemetry/instrumentation-http` records for the request, and falls back to the active span when there is none.
 
 ### Weaver registry and schema freeze
 

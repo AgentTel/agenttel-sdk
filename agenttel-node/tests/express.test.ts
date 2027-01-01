@@ -96,6 +96,27 @@ describe('Express Middleware', () => {
     expect(mockSpan.setAttribute).toHaveBeenCalledWith(attrs.BASELINE_SOURCE, 'rolling_7d');
   });
 
+  it('enriches the server span from the RPC metadata, not a middleware span', () => {
+    const serverSpan = { setAttribute: vi.fn() };
+    const rpcMetadataKey = otelApi.createContextKey('OpenTelemetry SDK Context Key RPC_METADATA');
+    const active = vi.spyOn(otelApi.context, 'active').mockReturnValue(
+      otelApi.ROOT_CONTEXT.setValue(rpcMetadataKey, { type: 'http', span: serverSpan }),
+    );
+    try {
+      const topology = new TopologyRegistry();
+      topology.team = 'payments-team';
+
+      const middleware = expressMiddleware({ topology });
+      const req = { method: 'GET', path: '/api/payments', originalUrl: '/api/payments' } as any;
+      middleware(req, { statusCode: 200 } as any, vi.fn());
+
+      expect(serverSpan.setAttribute).toHaveBeenCalledWith(attrs.TOPOLOGY_TEAM, 'payments-team');
+      expect(mockSpan.setAttribute).not.toHaveBeenCalled();
+    } finally {
+      active.mockRestore();
+    }
+  });
+
   it('always calls next()', () => {
     const middleware = expressMiddleware({});
     const req = { method: 'GET', path: '/', originalUrl: '/' } as any;
