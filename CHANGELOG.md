@@ -12,6 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Applied at export time to span attributes, span events and the resource, and at the source to the topology resource and Logs API events. AgentTel's own processing still reads `agenttel.*` names.
 - Each SDK's key map is generated from `attributes.json` by `scripts/generate-namespace-maps.py`; `scripts/validate-attributes.sh` fails when one is stale.
 
+### Go SDK dependencies
+
+- Go 1.26 or later is now required (`go 1.26.0` in `agenttel-go` and both GenAI modules): OpenTelemetry-Go 1.47 and later need it.
+- New minimum versions: OpenTelemetry-Go 1.48.0 (`otel`, `otel/sdk`, `otel/trace`, `otel/metric`; was 1.39.0), `otelhttp` 0.73.0 (was 0.64.0) and gRPC 1.83.2 (was 1.79.3). Go's minimum version selection raises an application's own requirements to these when it upgrades `agenttel-go`.
+
 ### Attribute schema
 
 - `attributes.json` (schema 1.1.0) records, for every attribute, its `stability`, `kind` (declared, derived, hybrid, observed), `level` (resource, span, event) and `upstream` mapping to OpenTelemetry semantic conventions. See `docs/reference/attribute-schema.md`.

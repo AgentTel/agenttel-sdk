@@ -397,9 +397,9 @@ defer step.End()
 
 | Component | Versions |
 |-----------|----------|
-| Go | 1.24+ |
-| OpenTelemetry SDK (`go.opentelemetry.io/otel/sdk`) | 1.39.0+ |
-| net/http (+ `otelhttp`), Gin 1.11+ (+ `otelgin`), gRPC 1.79+ | |
+| Go | 1.26+ |
+| OpenTelemetry SDK (`go.opentelemetry.io/otel/sdk`) | 1.48.0+ |
+| net/http (+ `otelhttp`), Gin 1.11+ (+ `otelgin`), gRPC 1.83+ | |
 
 ---
 

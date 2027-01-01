@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://github.com/agenttel/agenttel-sdk/actions/workflows/ci.yml"><img src="https://github.com/agenttel/agenttel-sdk/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License"></a>
-  <a href="https://opentelemetry.io"><img src="https://img.shields.io/badge/OpenTelemetry-1.39%2B-blueviolet.svg" alt="OpenTelemetry"></a>
+  <a href="https://opentelemetry.io"><img src="https://img.shields.io/badge/OpenTelemetry-1.48%2B-blueviolet.svg" alt="OpenTelemetry"></a>
   <a href="https://agenttel.dev"><img src="https://img.shields.io/badge/docs-agenttel.dev-blue.svg" alt="Documentation"></a>
 </p>
 
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html"><img src="https://img.shields.io/badge/JDK-17%2B-orange.svg?logo=openjdk&logoColor=white" alt="JDK 17+"></a>
-  <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.24%2B-00ADD8.svg?logo=go&logoColor=white" alt="Go 1.24+"></a>
+  <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.26%2B-00ADD8.svg?logo=go&logoColor=white" alt="Go 1.26+"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-18%2B-339933.svg?logo=nodedotjs&logoColor=white" alt="Node.js 18+"></a>
   <a href="https://www.python.org"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB.svg?logo=python&logoColor=white" alt="Python 3.11+"></a>
   <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-4.7%2B-3178C6.svg?logo=typescript&logoColor=white" alt="TypeScript"></a>
@@ -491,7 +491,7 @@ otel.SetTracerProvider(tp)
 handler := otelhttp.NewHandler(agmw.Middleware(agmw.WithEngine(engine))(mux), "server")
 ```
 
-Requires `go.opentelemetry.io/otel/sdk` v1.39.0+.
+Requires `go.opentelemetry.io/otel/sdk` v1.48.0+.
 
 Also supports **Gin** (`middleware/gin`) and **gRPC** (`middleware/grpc`) out of the box. See [Go Quickstart](docs/getting-started/go-quickstart.md) for details.
 
@@ -700,11 +700,11 @@ Each example includes a README with step-by-step instructions and curl commands 
 
 | Component | Supported Versions |
 |-----------|--------------------|
-| Go | 1.24+ |
-| OpenTelemetry SDK (`go.opentelemetry.io/otel/sdk`) | 1.39.0+ |
+| Go | 1.26+ |
+| OpenTelemetry SDK (`go.opentelemetry.io/otel/sdk`) | 1.48.0+ |
 | net/http | Standard library (+ `otelhttp` for server spans) |
 | Gin | 1.11+ with `otelgin` (optional) |
-| gRPC | 1.79+ (optional) |
+| gRPC | 1.83+ (optional) |
 
 ### Backend (Node.js)
 
@@ -828,7 +828,7 @@ See [FAQ.md](FAQ.md) for frequently asked questions about code changes, performa
 ./gradlew test
 ./gradlew :agenttel-agent:build
 
-# Go (requires Go 1.24+)
+# Go (requires Go 1.26+)
 cd agenttel-go && go test -race ./...
 
 # Node.js (requires Node.js 18+)
