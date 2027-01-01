@@ -112,6 +112,10 @@ jobs:
         working-directory: agenttel-node
         run: node scripts/pack-smoke.mjs
 
+      - name: Packed tarball smoke test with OpenTelemetry JS 2.x
+        working-directory: agenttel-node
+        run: node scripts/pack-smoke.mjs --otel2
+
   python-test:
     runs-on: ubuntu-latest
     strategy:
