@@ -503,7 +503,7 @@ inv.end();
 |-----------|----------|
 | Node.js | 18+ (ESM and CommonJS) |
 | TypeScript | 5.0+ |
-| OpenTelemetry JS SDK | 1.25.0+ (1.x) |
+| OpenTelemetry JS SDK | 1.25.0+ (1.x and 2.x) |
 | Express 4/5, Fastify 4/5 | |
 
 ---
