@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@opentelemetry/api": "^1.9.0",
-    "@opentelemetry/instrumentation": "^0.57.2",
+    "@opentelemetry/instrumentation": "^0.303.0",
     "@opentelemetry/instrumentation-express": "^0.47.1",
     "@opentelemetry/instrumentation-http": "^0.57.2",
     "@opentelemetry/resources": "^1.30.1",
