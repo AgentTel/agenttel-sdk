@@ -13,7 +13,7 @@ mockito = "5.14.2"
 slf4j = "2.0.16"
 spring-ai = "1.0.0-M6"
 langchain4j = "1.0.0-beta1"
-anthropic-sdk = "2.0.0"
+anthropic-sdk = "3.27.0"
 openai-sdk = "4.0.0"
 bedrock-sdk = "2.30.0"
 
