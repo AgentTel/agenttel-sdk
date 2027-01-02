@@ -4,7 +4,7 @@ Example payment service using the Gin framework with AgentTel Go SDK for AI-nati
 
 ## Prerequisites
 
-- Go 1.22+
+- Go 1.26+
 - An OTLP-compatible collector (e.g., AgentTel Platform, Jaeger, or OpenTelemetry Collector)
 
 ## Running

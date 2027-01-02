@@ -4,14 +4,12 @@ plugins {
 
 description = "AgentTel Spring Boot Starter - Auto-configuration for agent-ready telemetry"
 
-val springBootVersion = rootProject.extra["springBootVersion"]
-
 dependencies {
     api(project(":agenttel-core"))
 
-    api(platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}"))
-    api(platform("io.opentelemetry:opentelemetry-bom:${rootProject.extra["otelVersion"]}"))
-    api(platform("io.opentelemetry.instrumentation:opentelemetry-instrumentation-bom:${rootProject.extra["otelInstrumentationVersion"]}"))
+    api(platform(libs.spring.boot.bom))
+    api(platform(libs.otel.bom))
+    api(platform(libs.otel.instrumentation.bom))
 
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-autoconfigure")
@@ -24,11 +22,13 @@ dependencies {
     compileOnly(project(":agenttel-agent"))
     compileOnly(project(":agenttel-agentic"))
 
-    annotationProcessor("org.springframework.boot:spring-boot-autoconfigure-processor:${springBootVersion}")
-    annotationProcessor("org.springframework.boot:spring-boot-configuration-processor:${springBootVersion}")
+    annotationProcessor(libs.spring.boot.autoconfigure.processor)
+    annotationProcessor(libs.spring.boot.configuration.processor)
 
     testImplementation(project(":agenttel-agentic"))
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-starter-web")
     testImplementation("io.opentelemetry:opentelemetry-sdk-testing")
+    // Spring Boot's BOM sets the JUnit version here; the launcher must match it
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

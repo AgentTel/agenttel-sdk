@@ -322,8 +322,8 @@ Affected Deps: stripe-api
 | Component | Supported Versions |
 |-----------|--------------------|
 | Java | 17, 21 |
-| OpenTelemetry SDK | 1.59.0+ |
-| Spring Boot | 3.4.x |
+| OpenTelemetry SDK | 1.68.0+ |
+| Spring Boot | 3.5.x |
 | Spring AI | 1.0.0+ (optional) |
 | LangChain4j | 1.0.0+ (optional) |
 | Anthropic Java SDK | 2.0.0+ (optional) |
@@ -334,9 +334,9 @@ Affected Deps: stripe-api
 
 | Component | Supported Versions |
 |-----------|--------------------|
-| Go | 1.24+ |
-| OpenTelemetry SDK (`go.opentelemetry.io/otel/sdk`) | 1.39.0+ |
-| net/http (+ `otelhttp`), Gin 1.11+ (+ `otelgin`), gRPC 1.79+ | |
+| Go | 1.26+ |
+| OpenTelemetry SDK (`go.opentelemetry.io/otel/sdk`) | 1.48.0+ |
+| net/http (+ `otelhttp`), Gin 1.11+ (+ `otelgin`), gRPC 1.83+ | |
 
 **Backend (Node.js)**
 

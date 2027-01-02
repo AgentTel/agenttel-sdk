@@ -6,25 +6,6 @@ plugins {
     id("com.vanniktech.maven.publish") version "0.34.0" apply false
 }
 
-// Centralized version properties
-extra["otelVersion"] = "1.59.0"
-extra["otelSemconvVersion"] = "1.40.0"
-extra["otelInstrumentationVersion"] = "2.25.0"
-extra["springBootVersion"] = "3.4.3"
-extra["jacksonVersion"] = "2.17.2"
-extra["junitVersion"] = "5.11.4"
-extra["assertjVersion"] = "3.27.3"
-extra["mockitoVersion"] = "5.14.2"
-extra["slf4jVersion"] = "2.0.16"
-
-// GenAI dependencies (Phase 2)
-extra["otelSemconvIncubatingVersion"] = "1.40.0-alpha"
-extra["springAiVersion"] = "1.0.0-M6"
-extra["langchain4jVersion"] = "1.0.0-beta1"
-extra["anthropicSdkVersion"] = "2.0.0"
-extra["openaiSdkVersion"] = "4.0.0"
-extra["bedrockSdkVersion"] = "2.30.0"
-
 allprojects {
     group = "dev.agenttel"
     version = rootProject.property("VERSION_NAME") as String
@@ -66,6 +47,9 @@ tasks.register<Javadoc>("aggregatedJavadoc") {
     isFailOnError = false
 }
 
+// The root project's version catalog, for use inside subprojects {}
+val rootLibs = libs
+
 subprojects {
     apply(plugin = "java-library")
 
@@ -78,11 +62,11 @@ subprojects {
     }
 
     dependencies {
-        testImplementation(platform("org.junit:junit-bom:${rootProject.extra["junitVersion"]}"))
+        testImplementation(platform(rootLibs.junit.bom))
         testImplementation("org.junit.jupiter:junit-jupiter")
-        testImplementation("org.assertj:assertj-core:${rootProject.extra["assertjVersion"]}")
-        testImplementation("org.mockito:mockito-core:${rootProject.extra["mockitoVersion"]}")
-        testImplementation("org.mockito:mockito-junit-jupiter:${rootProject.extra["mockitoVersion"]}")
+        testImplementation(rootLibs.assertj.core)
+        testImplementation(rootLibs.mockito.core)
+        testImplementation(rootLibs.mockito.junit.jupiter)
     }
 
     tasks.withType<Test> {

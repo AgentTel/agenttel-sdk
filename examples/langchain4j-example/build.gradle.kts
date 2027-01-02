@@ -13,13 +13,13 @@ dependencies {
     implementation(project(":agenttel-core"))
     implementation(project(":agenttel-genai"))
 
-    implementation(platform("io.opentelemetry:opentelemetry-bom:${rootProject.extra["otelVersion"]}"))
+    implementation(platform(libs.otel.bom))
     implementation("io.opentelemetry:opentelemetry-sdk")
     implementation("io.opentelemetry:opentelemetry-sdk-trace")
     implementation("io.opentelemetry:opentelemetry-exporter-logging")
 
-    implementation("dev.langchain4j:langchain4j-core:${rootProject.extra["langchain4jVersion"]}")
+    implementation(libs.langchain4j.core)
 
     // SLF4J simple for console logging
-    implementation("org.slf4j:slf4j-simple:${rootProject.extra["slf4jVersion"]}")
+    implementation(libs.slf4j.simple)
 }

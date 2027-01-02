@@ -8,27 +8,27 @@ dependencies {
     api(project(":agenttel-core"))
 
     // OTel SDK (for SpanProcessor in Spring AI enricher)
-    implementation(platform("io.opentelemetry:opentelemetry-bom:${rootProject.extra["otelVersion"]}"))
+    implementation(platform(libs.otel.bom))
     implementation("io.opentelemetry:opentelemetry-sdk-trace")
 
     // OTel GenAI semantic conventions (incubating)
-    implementation("io.opentelemetry.semconv:opentelemetry-semconv-incubating:${rootProject.extra["otelSemconvIncubatingVersion"]}")
+    implementation(libs.otel.semconv.incubating)
 
     // Spring Boot auto-configuration support
-    compileOnly("org.springframework.boot:spring-boot-autoconfigure:${rootProject.extra["springBootVersion"]}")
+    compileOnly(libs.spring.boot.autoconfigure)
 
     // GenAI frameworks - all compileOnly (users provide their own runtime versions)
-    compileOnly("org.springframework.ai:spring-ai-core:${rootProject.extra["springAiVersion"]}")
-    compileOnly("dev.langchain4j:langchain4j-core:${rootProject.extra["langchain4jVersion"]}")
+    compileOnly(libs.spring.ai.core)
+    compileOnly(libs.langchain4j.core)
 
     // Provider SDKs - compileOnly
-    compileOnly("com.anthropic:anthropic-java:${rootProject.extra["anthropicSdkVersion"]}")
-    compileOnly("com.openai:openai-java:${rootProject.extra["openaiSdkVersion"]}")
-    compileOnly("software.amazon.awssdk:bedrockruntime:${rootProject.extra["bedrockSdkVersion"]}")
+    compileOnly(libs.anthropic.java)
+    compileOnly(libs.openai.java)
+    compileOnly(libs.bedrock.runtime)
 
     // Test dependencies
-    testImplementation(platform("io.opentelemetry:opentelemetry-bom:${rootProject.extra["otelVersion"]}"))
+    testImplementation(platform(libs.otel.bom))
     testImplementation("io.opentelemetry:opentelemetry-sdk-testing")
     // Need LangChain4j on test classpath for mocking
-    testImplementation("dev.langchain4j:langchain4j-core:${rootProject.extra["langchain4jVersion"]}")
+    testImplementation(libs.langchain4j.core)
 }

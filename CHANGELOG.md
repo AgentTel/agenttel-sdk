@@ -6,11 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Java SDK dependencies
+
+- New minimum versions: OpenTelemetry 1.68.0 (was 1.59.0), OpenTelemetry instrumentation 2.34.0 (was 2.25.0), Jackson 2.21.10 (was 2.17.2) and, in `agenttel-testing`, AssertJ 3.27.7 (was 3.27.3). `agenttel-javaagent` now bundles the OpenTelemetry Java agent 2.34.0.
+- `agenttel-spring-boot-starter` now needs Spring Boot 3.5 or later (it is built on Spring Boot 3.5.16). Your application's own Spring Boot version still governs at runtime; under Spring Boot's dependency management, import `opentelemetry-instrumentation-bom` and `jackson-bom` ahead of Spring Boot's so the versions above win.
+
 ### Standard attribute names (all SDKs)
 
 - New setting `agenttel.attributes.namespace` (`legacy` | `standard` | `both`, default `legacy`). `standard` emits each AgentTel attribute and event that has a standard name under that name: the existing OpenTelemetry attribute where there is one (`vcs.repository.url.full`, `deployment.id`, `service.version`, `vcs.ref.head.revision`, `exception.type`, `session.id`), otherwise the provisional `reliability.*` name. `both` emits both names so dashboards can migrate. An attribute already present under the standard name is never overwritten. Javaagent: `-Dagenttel.attributes.namespace` / `AGENTTEL_ATTRIBUTES_NAMESPACE`.
 - Applied at export time to span attributes, span events and the resource, and at the source to the topology resource and Logs API events. AgentTel's own processing still reads `agenttel.*` names.
 - Each SDK's key map is generated from `attributes.json` by `scripts/generate-namespace-maps.py`; `scripts/validate-attributes.sh` fails when one is stale.
+
+### Go SDK dependencies
+
+- Go 1.26 or later is now required (`go 1.26.0` in `agenttel-go` and both GenAI modules): OpenTelemetry-Go 1.47 and later need it.
+- New minimum versions: OpenTelemetry-Go 1.48.0 (`otel`, `otel/sdk`, `otel/trace`, `otel/metric`; was 1.39.0), `otelhttp` 0.73.0 (was 0.64.0) and gRPC 1.83.2 (was 1.79.3). Go's minimum version selection raises an application's own requirements to these when it upgrades `agenttel-go`.
 
 ### Attribute schema
 
