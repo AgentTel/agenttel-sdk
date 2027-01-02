@@ -8,8 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Java SDK dependencies
 
-- New minimum versions: OpenTelemetry 1.68.0 (was 1.59.0), OpenTelemetry instrumentation 2.34.0 (was 2.25.0), Jackson 2.21.10 (was 2.17.2) and, in `agenttel-testing`, AssertJ 3.27.7 (was 3.27.3). `agenttel-javaagent` now bundles the OpenTelemetry Java agent 2.34.0.
+- New minimum versions: OpenTelemetry 1.69.1 (was 1.59.0), OpenTelemetry instrumentation 2.34.0 (was 2.25.0), Jackson 2.21.10 (was 2.17.2) and, in `agenttel-testing`, AssertJ 3.27.7 (was 3.27.3). `agenttel-javaagent` now bundles the OpenTelemetry Java agent 2.34.0.
+- `agenttel-genai` now uses the OpenTelemetry incubating semantic conventions 1.45.0-alpha (was 1.40.0-alpha) for its GenAI attribute names. `agenttel-javaagent`'s AgentTel extension carries the OpenTelemetry API and SDK 1.69.1 inside the bundled OpenTelemetry Java agent 2.34.0, which is built on 1.68.
 - `agenttel-spring-boot-starter` now needs Spring Boot 3.5 or later (it is built on Spring Boot 3.5.16). Your application's own Spring Boot version still governs at runtime; under Spring Boot's dependency management, import `opentelemetry-instrumentation-bom` and `jackson-bom` ahead of Spring Boot's so the versions above win.
+- `agenttel-spring-boot-starter`'s Gradle module metadata now constrains log4j-api and log4j-to-slf4j to 2.25.5 or later. Spring Boot 3.5.16 manages log4j 2.24.3, whose log4j-api mis-encodes non-finite numbers in `MapMessage` JSON (a medium-severity advisory), and `spring-boot-starter-logging` brings it in. Gradle builds that resolve the starter now get 2.25.5. Maven builds, and Gradle builds under Spring Boot's dependency management, keep the log4j version their Spring Boot version brings: set the `log4j2.version` property to 2.25.5, or, in Maven without Spring Boot's parent, import `log4j-bom` 2.25.5. No other published artifact changes. The other dependency fixes in this release apply only to the build itself, compile-only and test dependencies, and the examples.
 
 ### Standard attribute names (all SDKs)
 
