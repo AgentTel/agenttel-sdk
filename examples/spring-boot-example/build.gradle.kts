@@ -1,7 +1,7 @@
 plugins {
     java
-    id("org.springframework.boot") version "3.5.16"
-    id("io.spring.dependency-management") version "1.1.7"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
 }
 
 description = "AgentTel Spring Boot Example - Demo payment service"
@@ -13,8 +13,8 @@ extra["tomcat.version"] = "10.1.63"
 // import the build's OpenTelemetry BOMs here to make its versions win
 dependencyManagement {
     imports {
-        mavenBom("io.opentelemetry:opentelemetry-bom:${rootProject.extra["otelVersion"]}")
-        mavenBom("io.opentelemetry.instrumentation:opentelemetry-instrumentation-bom:${rootProject.extra["otelInstrumentationVersion"]}")
+        mavenBom("io.opentelemetry:opentelemetry-bom:${libs.versions.otel.bom.get()}")
+        mavenBom("io.opentelemetry.instrumentation:opentelemetry-instrumentation-bom:${libs.versions.otel.instrumentation.bom.get()}")
     }
 }
 

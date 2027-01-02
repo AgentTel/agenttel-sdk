@@ -7,10 +7,10 @@ description = "AgentTel Testing - Test utilities for asserting agent-ready telem
 dependencies {
     api(project(":agenttel-api"))
 
-    api(platform("io.opentelemetry:opentelemetry-bom:${rootProject.extra["otelVersion"]}"))
+    api(platform(libs.otel.bom))
     api("io.opentelemetry:opentelemetry-sdk-testing")
-    api("org.junit.jupiter:junit-jupiter-api:${rootProject.extra["junitVersion"]}")
-    api("org.assertj:assertj-core:${rootProject.extra["assertjVersion"]}")
+    api(libs.junit.jupiter.api)
+    api(libs.assertj.core)
 
     implementation("io.opentelemetry:opentelemetry-sdk")
     implementation("io.opentelemetry:opentelemetry-sdk-trace")

@@ -1,14 +1,21 @@
 [versions]
 java = "17"
-otel-bom = "1.59.0"
+otel-bom = "1.68.0"
 otel-semconv = "1.40.0"
-otel-instrumentation-bom = "2.24.0"
-spring-boot = "3.4.3"
-jackson = "2.17.2"
+otel-semconv-incubating = "1.40.0-alpha"
+otel-instrumentation-bom = "2.34.0"
+spring-boot = "3.5.16"
+spring-dependency-management = "1.1.7"
+jackson = "2.21.10"
 junit = "5.11.4"
-assertj = "3.27.3"
+assertj = "3.27.7"
 mockito = "5.14.2"
 slf4j = "2.0.16"
+spring-ai = "1.0.0-M6"
+langchain4j = "1.0.0-beta1"
+anthropic-sdk = "2.0.0"
+openai-sdk = "4.0.0"
+bedrock-sdk = "2.30.0"
 
 [libraries]
 # OpenTelemetry
@@ -20,11 +27,12 @@ otel-sdk-logs = { module = "io.opentelemetry:opentelemetry-sdk-logs" }
 otel-sdk-testing = { module = "io.opentelemetry:opentelemetry-sdk-testing" }
 otel-sdk-autoconfigure-spi = { module = "io.opentelemetry:opentelemetry-sdk-extension-autoconfigure-spi" }
 otel-semconv = { module = "io.opentelemetry.semconv:opentelemetry-semconv", version.ref = "otel-semconv" }
-otel-semconv-incubating = { module = "io.opentelemetry.semconv:opentelemetry-semconv-incubating", version.ref = "otel-semconv" }
+otel-semconv-incubating = { module = "io.opentelemetry.semconv:opentelemetry-semconv-incubating", version.ref = "otel-semconv-incubating" }
 
 # OpenTelemetry Instrumentation
 otel-instrumentation-bom = { module = "io.opentelemetry.instrumentation:opentelemetry-instrumentation-bom", version.ref = "otel-instrumentation-bom" }
 otel-spring-boot-starter = { module = "io.opentelemetry.instrumentation:opentelemetry-spring-boot-starter" }
+otel-javaagent = { module = "io.opentelemetry.javaagent:opentelemetry-javaagent", version.ref = "otel-instrumentation-bom" }
 
 # Spring Boot
 spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
@@ -32,25 +40,34 @@ spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" 
 spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
 spring-boot-starter-aop = { module = "org.springframework.boot:spring-boot-starter-aop" }
 spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
-spring-boot-autoconfigure = { module = "org.springframework.boot:spring-boot-autoconfigure" }
-spring-boot-autoconfigure-processor = { module = "org.springframework.boot:spring-boot-autoconfigure-processor" }
-spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+spring-boot-autoconfigure = { module = "org.springframework.boot:spring-boot-autoconfigure", version.ref = "spring-boot" }
+spring-boot-autoconfigure-processor = { module = "org.springframework.boot:spring-boot-autoconfigure-processor", version.ref = "spring-boot" }
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor", version.ref = "spring-boot" }
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 
 # Jackson
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+jackson-dataformat-yaml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml", version.ref = "jackson" }
+
+# GenAI (compile-only integrations)
+spring-ai-core = { module = "org.springframework.ai:spring-ai-core", version.ref = "spring-ai" }
+langchain4j-core = { module = "dev.langchain4j:langchain4j-core", version.ref = "langchain4j" }
+anthropic-java = { module = "com.anthropic:anthropic-java", version.ref = "anthropic-sdk" }
+openai-java = { module = "com.openai:openai-java", version.ref = "openai-sdk" }
+bedrock-runtime = { module = "software.amazon.awssdk:bedrockruntime", version.ref = "bedrock-sdk" }
 
 # Testing
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
-junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api" }
+junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit" }
 assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
 mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version.ref = "mockito" }
 
 # Logging
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
-spring-dependency-management = { id = "io.spring.dependency-management", version = "1.1.7" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }

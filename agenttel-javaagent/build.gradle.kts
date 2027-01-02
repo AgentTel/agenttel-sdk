@@ -21,22 +21,21 @@ val integrationApp: Configuration by configurations.creating {
 dependencies {
     implementation(project(":agenttel-core"))
 
-    implementation(platform("io.opentelemetry:opentelemetry-bom:${rootProject.extra["otelVersion"]}"))
+    implementation(platform(libs.otel.bom))
     implementation("io.opentelemetry:opentelemetry-sdk-extension-autoconfigure-spi")
 
-    implementation("com.fasterxml.jackson.core:jackson-databind:${rootProject.extra["jacksonVersion"]}")
-    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${rootProject.extra["jacksonVersion"]}")
+    implementation(libs.jackson.databind)
+    implementation(libs.jackson.dataformat.yaml)
 
     testImplementation("io.opentelemetry:opentelemetry-sdk-testing")
 
-    val springBootVersion = rootProject.extra["springBootVersion"]
-    testCompileOnly(platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}"))
+    testCompileOnly(platform(libs.spring.boot.bom))
     testCompileOnly("org.springframework.boot:spring-boot-starter-web")
-    integrationApp(platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}"))
+    integrationApp(platform(libs.spring.boot.bom))
     integrationApp("org.springframework.boot:spring-boot-starter-web")
 
     // Upstream OTel javaagent (downloaded, not on compile classpath)
-    otel("io.opentelemetry.javaagent:opentelemetry-javaagent:${rootProject.extra["otelInstrumentationVersion"]}")
+    otel(libs.otel.javaagent)
 }
 
 // Step 1: Shadow creates a self-contained extension JAR with all AgentTel dependencies
