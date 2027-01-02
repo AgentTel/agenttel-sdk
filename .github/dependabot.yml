@@ -67,8 +67,6 @@ updates:
       - /agenttel-types
       - /agenttel-web
       - /agenttel-web/examples/react-checkout
-      - /examples/express-example
-      - /examples/fastify-example
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -93,23 +91,57 @@ updates:
       # not package by package. Lift these rules when that change is made
       - dependency-name: "@opentelemetry/*"
         update-types: ["version-update:semver-major"]
-      # @agenttel/node's tests run on the 1.x SDK (experimental 0.57). The
-      # instrumentation-http and -express rules also hold the examples' versions
+      # @agenttel/node's tests run on the 1.x SDK (experimental 0.57)
       - dependency-name: "@opentelemetry/instrumentation"
         versions: [">=0.58.0"]
       - dependency-name: "@opentelemetry/instrumentation-http"
         versions: [">=0.58.0"]
       - dependency-name: "@opentelemetry/instrumentation-express"
         versions: [">=0.48.0"]
-      # The Express and Fastify examples run on the 2.x SDK (experimental 0.2xx)
-      - dependency-name: "@opentelemetry/sdk-node"
-        versions: [">=0.300.0"]
-      - dependency-name: "@opentelemetry/exporter-trace-otlp-http"
-        versions: [">=0.300.0"]
       # js-yaml 5, a runtime dependency of @agenttel/node, needs a code change
       # (it has no default export) and changes the range its users install
       - dependency-name: "js-yaml"
         update-types: ["version-update:semver-major"]
+
+  # The examples are on a newer OpenTelemetry JS line than @agenttel/node's
+  # tests, so they have their own entry: ignore rules apply to every
+  # directory of an entry
+  - package-ecosystem: npm
+    directories:
+      - /examples/express-example
+      - /examples/fastify-example
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      opentelemetry-js-examples:
+        patterns:
+          - "@opentelemetry/*"
+      npm-examples-development:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+      npm-examples-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+    ignore:
+      # The examples run on the 2.x SDK (experimental 0.2xx). The 3.x SDK and
+      # its experimental 0.3xx releases move together, as above
+      - dependency-name: "@opentelemetry/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@opentelemetry/sdk-node"
+        versions: [">=0.300.0"]
+      - dependency-name: "@opentelemetry/exporter-trace-otlp-http"
+        versions: [">=0.300.0"]
+      - dependency-name: "@opentelemetry/instrumentation-http"
+        versions: [">=0.300.0"]
+      # instrumentation-express 0.72.0 is the first release on the 3.x SDK
+      - dependency-name: "@opentelemetry/instrumentation-express"
+        versions: [">=0.72.0"]
 
   - package-ecosystem: pip
     directories:
