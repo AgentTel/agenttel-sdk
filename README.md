@@ -833,7 +833,7 @@ See [FAQ.md](FAQ.md) for frequently asked questions about code changes, performa
 # Go (requires Go 1.26+)
 cd agenttel-go && go test -race ./...
 
-# Node.js (requires Node.js 18+)
+# Node.js (requires Node.js 20+)
 cd agenttel-node && npm ci && npm test
 
 # Shared TypeScript types
