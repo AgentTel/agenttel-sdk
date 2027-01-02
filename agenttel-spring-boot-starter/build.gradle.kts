@@ -31,4 +31,6 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-starter-web")
     testImplementation("io.opentelemetry:opentelemetry-sdk-testing")
+    // Spring Boot's BOM sets the JUnit version here; the launcher must match it
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

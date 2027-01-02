@@ -688,13 +688,15 @@ Each example includes a README with step-by-step instructions and curl commands 
 | Component | Supported Versions |
 |-----------|--------------------|
 | Java | 17, 21 |
-| OpenTelemetry SDK | 1.59.0+ |
-| Spring Boot | 3.4.x |
+| OpenTelemetry SDK | 1.68.0+ |
+| Spring Boot | 3.5.x |
 | Spring AI | 1.0.0+ (optional) |
 | LangChain4j | 1.0.0+ (optional) |
 | Anthropic Java SDK | 2.0.0+ (optional) |
 | OpenAI Java SDK | 4.0.0+ (optional) |
 | AWS Bedrock SDK | 2.30.0+ (optional) |
+
+The Spring Boot starter's Spring Boot BOM is a floor: your application's own Spring Boot version governs at runtime. Under Spring Boot's dependency management (the Spring dependency management plugin or the Spring Boot Maven parent), the OpenTelemetry and Jackson versions Spring Boot manages win over the newer ones AgentTel declares. Import `opentelemetry-instrumentation-bom` ahead of Spring Boot's, as the [Spring Boot example](examples/spring-boot-example/build.gradle.kts) does, and `jackson-bom` for Jackson.
 
 ### Backend (Go)
 
