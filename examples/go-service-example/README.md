@@ -10,7 +10,7 @@ Demonstrates the AgentTel Go SDK with a payment service using `net/http` (Go 1.2
   for the matched `METHOD /route`
 - Topology on the OTel resource via `engine.Resource()`
 
-Requires `go.opentelemetry.io/otel/sdk` v1.39.0 or newer.
+Requires `go.opentelemetry.io/otel/sdk` v1.48.0 or newer.
 
 ## Run
 
