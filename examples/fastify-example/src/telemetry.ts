@@ -5,7 +5,7 @@ import { BatchSpanProcessor, ConsoleSpanExporter, type SpanExporter } from '@ope
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
 import { HttpInstrumentation } from '@opentelemetry/instrumentation-http';
 
-import { Resource } from '@opentelemetry/resources';
+import { resourceFromAttributes } from '@opentelemetry/resources';
 import { ATTR_SERVICE_VERSION } from '@opentelemetry/semantic-conventions';
 import { AgentTelEngine } from '@agenttel/node';
 
@@ -20,7 +20,7 @@ const exporter: SpanExporter =
 
 export const sdk = new NodeSDK({
   // service.name and agenttel.topology.* on the resource
-  resource: new Resource({ ...engine.resourceAttributes(), [ATTR_SERVICE_VERSION]: '1.0.0' }),
+  resource: resourceFromAttributes({ ...engine.resourceAttributes(), [ATTR_SERVICE_VERSION]: '1.0.0' }),
   spanProcessors: [engine.spanProcessor, new BatchSpanProcessor(exporter)],
   instrumentations: [new HttpInstrumentation()],
 });
