@@ -26,6 +26,20 @@ dependencies {
     compileOnly(libs.openai.java)
     compileOnly(libs.bedrock.runtime)
 
+    // Raise what these compile-only targets bring onto the compile classpath
+    // (Jackson 2.18.2, Micrometer 1.14.3, Reactor 3.7.2, all with published
+    // advisories) to patched versions. Nothing here is published: compileOnly
+    // dependencies are not in the POM or the Gradle module metadata
+    compileOnly(platform(libs.jackson.bom))
+    constraints {
+        add("compileOnly", libs.micrometer.core) {
+            because("Micrometer 1.14.x has a high-severity denial-of-service advisory with no 1.14 fix")
+        }
+        add("compileOnly", libs.reactor.core) {
+            because("Reactor Core 3.7.x has two stream-hang advisories with no 3.7 fix")
+        }
+    }
+
     // Test dependencies
     testImplementation(platform(libs.otel.bom))
     testImplementation("io.opentelemetry:opentelemetry-sdk-testing")

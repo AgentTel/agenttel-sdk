@@ -17,6 +17,18 @@ anthropic-sdk = "2.0.0"
 openai-sdk = "4.0.0"
 bedrock-sdk = "2.30.0"
 
+# Patched versions of libraries this build only brings in transitively, pinned
+# by dependency constraints because the versions that would resolve otherwise
+# have published advisories
+tomcat = "10.1.63"
+log4j = "2.25.5"
+micrometer = "1.15.12"
+reactor = "3.8.7"
+plexus-utils = "4.0.3"
+httpclient5 = "5.6.4"
+httpcore5 = "5.4.3"
+commons-lang3 = "3.18.0"
+
 [libraries]
 # OpenTelemetry
 otel-bom = { module = "io.opentelemetry:opentelemetry-bom", version.ref = "otel-bom" }
@@ -46,6 +58,7 @@ spring-boot-configuration-processor = { module = "org.springframework.boot:sprin
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 
 # Jackson
+jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version.ref = "jackson" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
 jackson-dataformat-yaml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml", version.ref = "jackson" }
 
@@ -67,6 +80,22 @@ mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version.
 # Logging
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+
+# Transitive dependencies pinned to patched versions (see [versions])
+tomcat-embed-core = { module = "org.apache.tomcat.embed:tomcat-embed-core", version.ref = "tomcat" }
+tomcat-embed-websocket = { module = "org.apache.tomcat.embed:tomcat-embed-websocket", version.ref = "tomcat" }
+log4j-bom = { module = "org.apache.logging.log4j:log4j-bom", version.ref = "log4j" }
+log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j" }
+log4j-to-slf4j = { module = "org.apache.logging.log4j:log4j-to-slf4j", version.ref = "log4j" }
+micrometer-core = { module = "io.micrometer:micrometer-core", version.ref = "micrometer" }
+reactor-core = { module = "io.projectreactor:reactor-core", version.ref = "reactor" }
+
+# Build-only: on the Gradle plugins' own classpaths, never in an artifact
+plexus-utils = { module = "org.codehaus.plexus:plexus-utils", version.ref = "plexus-utils" }
+httpclient5 = { module = "org.apache.httpcomponents.client5:httpclient5", version.ref = "httpclient5" }
+httpcore5 = { module = "org.apache.httpcomponents.core5:httpcore5", version.ref = "httpcore5" }
+httpcore5-h2 = { module = "org.apache.httpcomponents.core5:httpcore5-h2", version.ref = "httpcore5" }
+commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commons-lang3" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }

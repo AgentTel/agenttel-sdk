@@ -1,3 +1,16 @@
+// The Shadow plugin's own classpath (build only, never in an artifact): the
+// log4j-core 2.24.3 and plexus-utils 4.0.2 it brings have published advisories
+buildscript {
+    dependencies {
+        classpath(platform(libs.log4j.bom))
+        constraints {
+            add("classpath", libs.plexus.utils) {
+                because("plexus-utils before 4.0.3 has a high-severity path traversal advisory")
+            }
+        }
+    }
+}
+
 plugins {
     `java-library`
     id("com.gradleup.shadow") version "9.0.0-beta12"
@@ -33,6 +46,27 @@ dependencies {
     testCompileOnly("org.springframework.boot:spring-boot-starter-web")
     integrationApp(platform(libs.spring.boot.bom))
     integrationApp("org.springframework.boot:spring-boot-starter-web")
+
+    // The test app runs on patched Jackson, Tomcat and log4j-api rather than the
+    // versions Spring Boot 3.5 manages, which have published advisories
+    testCompileOnly(platform(libs.jackson.bom))
+    integrationApp(platform(libs.jackson.bom))
+    constraints {
+        listOf("testCompileOnly", "integrationApp").forEach { conf ->
+            add(conf, libs.tomcat.embed.core) {
+                because("Spring Boot 3.5 manages Tomcat 10.1.55, which has critical authentication and authorization bypass advisories")
+            }
+            add(conf, libs.tomcat.embed.websocket) {
+                because("kept on the same Tomcat release as tomcat-embed-core")
+            }
+            add(conf, libs.log4j.api) {
+                because("log4j-api before 2.25.5 mis-encodes non-finite numbers in MapMessage JSON")
+            }
+            add(conf, libs.log4j.to.slf4j) {
+                because("kept on the same log4j release as log4j-api")
+            }
+        }
+    }
 
     // Upstream OTel javaagent (downloaded, not on compile classpath)
     otel(libs.otel.javaagent)
