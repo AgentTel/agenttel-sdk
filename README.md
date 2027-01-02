@@ -714,7 +714,7 @@ The Spring Boot starter's Spring Boot BOM is a floor: your application's own Spr
 |-----------|--------------------|
 | Node.js | 18+ (ESM and CommonJS) |
 | TypeScript | 5.0+ |
-| OpenTelemetry JS SDK | 1.25.0+ (1.x) |
+| OpenTelemetry JS SDK | 1.25.0+ (1.x and 2.x) |
 | Express | 4.x / 5.x (optional) |
 | Fastify | 4.x+ (optional) |
 

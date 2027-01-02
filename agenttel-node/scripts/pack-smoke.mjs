@@ -3,8 +3,9 @@
 //   2. CJS:  require('@agenttel/node')
 //   3. A real Express and Fastify server with OTel instrumentation gets enriched server spans.
 //
-// Usage: node scripts/pack-smoke.mjs [path/to/agenttel-node-x.y.z.tgz]
-// Without an argument the package is packed first (run `npm run build` before).
+// Usage: node scripts/pack-smoke.mjs [--otel2] [path/to/agenttel-node-x.y.z.tgz]
+// Without a tarball the package is packed first (run `npm run build` before).
+// The OpenTelemetry packages come from devDependencies (the 1.x line), or with --otel2 from the 2.x pins below.
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -16,15 +17,28 @@ const work = mkdtempSync(path.join(tmpdir(), 'agenttel-node-smoke-'));
 const sh = (cmd, args, opts = {}) =>
   execFileSync(cmd, args, { cwd: work, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'inherit'], ...opts });
 
-let tarball = process.argv[2] && path.resolve(process.argv[2]);
+const args = process.argv.slice(2);
+const otel2 = args.includes('--otel2');
+const tarballArg = args.find((a) => a !== '--otel2');
+let tarball = tarballArg && path.resolve(tarballArg);
 if (!tarball) {
   const name = sh('npm', ['pack', '--silent', '--pack-destination', work], { cwd: pkgRoot }).trim().split('\n').pop();
   tarball = path.join(work, name);
 }
-console.log(`smoke: ${path.basename(tarball)} on node ${process.version} in ${work}`);
+console.log(`smoke: ${path.basename(tarball)} on node ${process.version}${otel2 ? ' with OpenTelemetry JS 2.x' : ''} in ${work}`);
 
 const devDeps = JSON.parse(readFileSync(path.join(pkgRoot, 'package.json'), 'utf-8')).devDependencies;
-const pin = (name) => `${name}@${devDeps[name]}`;
+// OpenTelemetry JS 2.x, which the sdk-trace-node peer range also accepts; @opentelemetry/api stays 1.x in both
+const otel2Pins = {
+  '@opentelemetry/api': '^1.9.0',
+  '@opentelemetry/sdk-trace-node': '^2.12.0',
+  '@opentelemetry/sdk-trace-base': '^2.12.0',
+  '@opentelemetry/resources': '^2.12.0',
+  '@opentelemetry/instrumentation': '^0.223.3',
+  '@opentelemetry/instrumentation-http': '^0.223.3',
+  '@opentelemetry/instrumentation-express': '^0.71.1',
+};
+const pin = (name) => `${name}@${(otel2 && otel2Pins[name]) || devDeps[name]}`;
 writeFileSync(path.join(work, 'package.json'), JSON.stringify({ name: 'smoke', private: true }));
 sh('npm', [
   'install', '--no-audit', '--no-fund', '--loglevel=error', tarball,

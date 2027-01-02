@@ -1,4 +1,4 @@
-import { trace, type Span } from '@opentelemetry/api';
+import { context, createContextKey, trace, type Span } from '@opentelemetry/api';
 import type { BaselineProvider } from '../baseline/provider.js';
 import type { TopologyRegistry } from '../topology/registry.js';
 import type { DecisionProvider } from '../operations.js';
@@ -33,8 +33,20 @@ interface ExpressResponse {
 
 type NextFunction = (err?: unknown) => void;
 
+// @opentelemetry/instrumentation-http stores the request's server span in the
+// context under this key (RPC metadata, from @opentelemetry/core). With
+// @opentelemetry/instrumentation-express 0.71, the OpenTelemetry JS 2.x line,
+// each app.use() middleware span is the active span, so read the server span
+// from here first.
+const RPC_METADATA_KEY = createContextKey('OpenTelemetry SDK Context Key RPC_METADATA');
+
+function serverSpan(): Span | undefined {
+  const metadata = context.active().getValue(RPC_METADATA_KEY) as { span?: Span } | undefined;
+  return metadata?.span ?? trace.getActiveSpan();
+}
+
 /**
- * Express middleware that enriches the active HTTP server span with AgentTel
+ * Express middleware that enriches the HTTP server span with AgentTel
  * topology, baseline and decision attributes for "METHOD /route".
  *
  * Mounted with `app.use()` it runs before routing, so it enriches by request path
@@ -63,7 +75,7 @@ export function expressMiddleware(options: ExpressMiddlewareOptions = {}) {
         : req.path;
 
   return (req: ExpressRequest, res: ExpressResponse, next: NextFunction): void => {
-    const span = trace.getActiveSpan();
+    const span = serverSpan();
     if (!span) {
       next();
       return;

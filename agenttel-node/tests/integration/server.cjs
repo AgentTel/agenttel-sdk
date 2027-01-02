@@ -6,7 +6,10 @@
 const path = require('node:path');
 const { NodeTracerProvider } = require('@opentelemetry/sdk-trace-node');
 const { SimpleSpanProcessor, InMemorySpanExporter } = require('@opentelemetry/sdk-trace-base');
-const { Resource } = require('@opentelemetry/resources');
+// OpenTelemetry JS 2.x removed the Resource class; 1.x has no resourceFromAttributes
+const resources = require('@opentelemetry/resources');
+const makeResource = (attrs) =>
+  resources.resourceFromAttributes ? resources.resourceFromAttributes(attrs) : new resources.Resource(attrs);
 const { registerInstrumentations } = require('@opentelemetry/instrumentation');
 const { HttpInstrumentation } = require('@opentelemetry/instrumentation-http');
 const { ExpressInstrumentation } = require('@opentelemetry/instrumentation-express');
@@ -19,7 +22,7 @@ const configPath = process.argv[3] || path.join(__dirname, 'agenttel.yml');
 const engine = AgentTelEngine.fromConfigFile(configPath);
 const exporter = new InMemorySpanExporter();
 const provider = new NodeTracerProvider({
-  resource: new Resource(engine.resourceAttributes()),
+  resource: makeResource(engine.resourceAttributes()),
   spanProcessors: [engine.spanProcessor, new SimpleSpanProcessor(exporter)],
 });
 provider.register();
