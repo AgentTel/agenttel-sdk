@@ -30,6 +30,14 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+    ignore:
+      # The Spring Boot starter is built on Spring Boot 3.5. Spring Boot 4, with
+      # Spring Framework 7, Jackson 3 and JUnit 6, is a new line for it, not an
+      # update, so its majors stay out until that line is started
+      - dependency-name: "org.springframework.boot*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.junit*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: gomod
     directories:
@@ -79,6 +87,29 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+    ignore:
+      # OpenTelemetry JS: a stable major and the experimental (0.x) releases
+      # that go with it have to move together, in one change with its lockfile,
+      # not package by package. Lift these rules when that change is made
+      - dependency-name: "@opentelemetry/*"
+        update-types: ["version-update:semver-major"]
+      # @agenttel/node's tests run on the 1.x SDK (experimental 0.57). The
+      # instrumentation-http and -express rules also hold the examples' versions
+      - dependency-name: "@opentelemetry/instrumentation"
+        versions: [">=0.58.0"]
+      - dependency-name: "@opentelemetry/instrumentation-http"
+        versions: [">=0.58.0"]
+      - dependency-name: "@opentelemetry/instrumentation-express"
+        versions: [">=0.48.0"]
+      # The Express and Fastify examples run on the 2.x SDK (experimental 0.2xx)
+      - dependency-name: "@opentelemetry/sdk-node"
+        versions: [">=0.300.0"]
+      - dependency-name: "@opentelemetry/exporter-trace-otlp-http"
+        versions: [">=0.300.0"]
+      # js-yaml 5, a runtime dependency of @agenttel/node, needs a code change
+      # (it has no default export) and changes the range its users install
+      - dependency-name: "js-yaml"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: pip
     directories:
