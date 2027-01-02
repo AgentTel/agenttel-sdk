@@ -1,0 +1,102 @@
+# Dependabot version updates, weekly. Security updates use the
+# security-updates groups below once Dependabot security updates are
+# turned on in the repository's settings.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      opentelemetry-java:
+        patterns:
+          - "io.opentelemetry*"
+      gradle-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: gomod
+    directories:
+      - /agenttel-go
+      - /agenttel-go/genai/anthropic
+      - /agenttel-go/genai/openai
+      - /examples/gin-example
+      - /examples/go-service-example
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      # The OpenTelemetry-Go modules must move together
+      opentelemetry-go:
+        patterns:
+          - "go.opentelemetry.io/*"
+      gomod-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm
+    directories:
+      - /agenttel-node
+      - /agenttel-types
+      - /agenttel-web
+      - /agenttel-web/examples/react-checkout
+      - /examples/express-example
+      - /examples/fastify-example
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      opentelemetry-js:
+        patterns:
+          - "@opentelemetry/*"
+      npm-development:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: pip
+    directories:
+      - /agenttel-python
+      - /agenttel-instrument
+      - /examples/fastapi-example
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      pip-development:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+      pip-security:
+        applies-to: security-updates
+        patterns:
+          - "*"

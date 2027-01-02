@@ -1,0 +1,29 @@
+name: Dependency submission
+
+# Sends the Gradle build's resolved dependencies to GitHub's dependency
+# graph, so Dependabot alerts cover the Java modules. Runs on pushes to
+# main and by hand, never on pull requests.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-submission:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: 17
+          distribution: temurin
+
+      - name: Submit the Gradle dependency graph
+        uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
